@@ -101,6 +101,7 @@ REGEX="\/lib\/(.+)\]"
 if [[ $INTERPRETER =~ $REGEX ]]
 then
   interpreter_LOC=$(find / -name "${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
+  echo "Copying ${interpreter_LOC}"
   cp "${interpreter_LOC}" ./lib/
 fi
 
@@ -111,7 +112,8 @@ for var in ${SHARED_LIB}
 do
   if [[ $var =~ $REGEX ]]
   then
-      FILE_LOC=$(find / -name "${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
+      FILE_LOC=$(find / -path "*/${CROSS_COMPILE_DIR}/lib/${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
+      echo "Copying ${FILE_LOC}"
       cp "${FILE_LOC}" ./lib/
   fi
 done
