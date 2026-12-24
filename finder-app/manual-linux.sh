@@ -116,11 +116,6 @@ do
   fi
 done
 
-cp /usr/${CROSS_COMPILE_DIR}/lib/libm.so.6 ./lib/
-cp /usr/${CROSS_COMPILE_DIR}/lib/libresolv.so.2 ./lib/
-cp /usr/${CROSS_COMPILE_DIR}/lib/libc.so.6 ./lib/
-
-
 mknod -m 666 ${OUTDIR}/rootfs/dev/null c 1 3
 mknod -m 666 ${OUTDIR}/rootfs/dev/console c 5 1
 
