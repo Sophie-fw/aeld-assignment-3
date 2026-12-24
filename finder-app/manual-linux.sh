@@ -115,7 +115,7 @@ do
       echo "Hunting ${var}"
       FILE_LOC=$(find / -path "*${CROSS_COMPILE_DIR}*${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
       echo "Copying ${FILE_LOC}"
-      cp "${FILE_LOC}" ./lib/
+      cp "${FILE_LOC}" ./lib64/
   fi
 done
 
