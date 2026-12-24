@@ -12,6 +12,7 @@ BUSYBOX_VERSION=1_33_1
 FINDER_APP_DIR=$(realpath $(dirname $0))
 ARCH=arm64
 CROSS_COMPILE=aarch64-none-linux-gnu-
+CROSS_COMPILE_DIR=aarch64-none-linux-gnu
 
 if [ $# -lt 1 ]
 then
@@ -97,11 +98,11 @@ echo "Library dependencies"
 ${CROSS_COMPILE}readelf -a bin/busybox | grep "program interpreter"
 ${CROSS_COMPILE}readelf -a bin/busybox | grep "Shared library"
 
-cp /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 ./lib/
+cp /usr/${CROSS_COMPILE_DIR}/lib/ld-linux-aarch64.so.1 ./lib/
 
-cp /usr/aarch64-linux-gnu/lib/libm.so.6 ./lib/
-cp /usr/aarch64-linux-gnu/lib/libresolv.so.2 ./lib/
-cp /usr/aarch64-linux-gnu/lib/libc.so.6 ./lib/
+cp /usr/${CROSS_COMPILE_DIR}/lib/libm.so.6 ./lib/
+cp /usr/${CROSS_COMPILE_DIR}/lib/libresolv.so.2 ./lib/
+cp /usr/${CROSS_COMPILE_DIR}/lib/libc.so.6 ./lib/
 
 
 mknod -m 666 ${OUTDIR}/rootfs/dev/null c 1 3
