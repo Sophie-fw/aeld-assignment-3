@@ -11,8 +11,8 @@ KERNEL_VERSION=v5.15.163
 BUSYBOX_VERSION=1_33_1
 FINDER_APP_DIR=$(realpath $(dirname $0))
 ARCH=arm64
-CROSS_COMPILE=aarch64-none-linux-gnu-
-CROSS_COMPILE_DIR=aarch64-none-linux-gnu
+CROSS_COMPILE=aarch64-linux-gnu-
+CROSS_COMPILE_DIR=aarch64-linux-gnu
 
 if [ $# -lt 1 ]
 then
@@ -95,10 +95,26 @@ make CONFIG_PREFIX="${OUTDIR}/rootfs" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE
 cd ${OUTDIR}/rootfs
 
 echo "Library dependencies"
-${CROSS_COMPILE}readelf -a bin/busybox | grep "program interpreter"
-${CROSS_COMPILE}readelf -a bin/busybox | grep "Shared library"
+INTERPRETER=$(${CROSS_COMPILE}readelf -a bin/busybox | grep "program interpreter")
+echo "${INTERPRETER}"
+REGEX="\/lib\/(.+)\]"
+if [[ $INTERPRETER =~ $REGEX ]]
+then
+  interpreter_LOC=$(find / -name "${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
+  cp "${interpreter_LOC}" ./lib/
+fi
 
-cp /usr/${CROSS_COMPILE_DIR}/lib/ld-linux-aarch64.so.1 ./lib/
+SHARED_LIB=$(${CROSS_COMPILE}readelf -a bin/busybox | grep "Shared library")
+echo "${SHARED_LIB}"
+REGEX="\[(.+)\]"
+for var in ${SHARED_LIB}
+do
+  if [[ $var =~ $REGEX ]]
+  then
+      FILE_LOC=$(find / -name "${BASH_REMATCH[1]}" -print -quit 2>/dev/null)
+      cp "${FILE_LOC}" ./lib/
+  fi
+done
 
 cp /usr/${CROSS_COMPILE_DIR}/lib/libm.so.6 ./lib/
 cp /usr/${CROSS_COMPILE_DIR}/lib/libresolv.so.2 ./lib/
